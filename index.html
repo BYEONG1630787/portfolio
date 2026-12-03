@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f9f8">
+<title>이병찬 | 개발 포트폴리오</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f9f8;
+  --ink: #102e2c;
+  --muted: #3f5b57;
+  --accent: #075b54;
+  --wash: #e3f0ec;
+  --line: #627e78;
+  font: 16px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; word-break: keep-all; }
+header, main, footer { width: min(100% - 2 * clamp(16px, 5vw, 80px), 1280px); margin-inline: auto; }
+header, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 14px; }
+header { border-bottom: 1px solid var(--line); }
+footer { margin-top: 48px; border-top: 1px solid var(--line); }
+a { color: var(--accent); text-underline-offset: .23em; }
+a, button, summary { touch-action: manipulation; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+button, input { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; inset: 8px auto auto 12px; z-index: 2; padding: 12px; background: white; }
+.skip:not(:focus) { clip-path: inset(50%); }
+[id] { scroll-margin-top: 16px; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+.hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 5vw, 72px); padding-block: clamp(32px, 4.8vw, 72px); }
+.hero h1 { font-size: clamp(2.05rem, 4.1vw, 4.35rem); letter-spacing: -.065em; margin: 0; }
+.hero p { max-width: 33ch; margin: 20px 0 24px; color: var(--muted); }
+.hero-action, .download, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-action { background: var(--accent); color: white; padding: 8px 18px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+.hero-action:hover { background: var(--ink); color: white; }
+.feature { display: block; padding: clamp(12px, 2.5vw, 32px); background: var(--wash); border-radius: 24px 24px 24px 4px; color: var(--ink); text-decoration: none; }
+.feature:hover { background: #d3e7e1; }
+.feature:hover strong { text-decoration: underline; }
+.feature img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.feature span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-top: 12px; }
+.feature strong { font-size: clamp(1.15rem, 2vw, 1.65rem); }
+.feature small { color: var(--muted); }
+.catalog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.catalog-head h2 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.75rem); letter-spacing: -.055em; }
+.search { width: min(100%, 340px); display: grid; gap: 4px; font-size: .875rem; font-weight: 700; }
+input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: white; font-size: 1rem; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.controls button, dialog button { min-height: 44px; border: 1px solid var(--line); border-radius: 5px; padding: 7px 12px; background: white; }
+.controls button:hover, dialog button:hover { background: var(--wash); }
+.controls button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+#count { color: var(--muted); font-size: .875rem; margin-block: 12px; }
+.catalog { border-top: 1px solid var(--line); }
+.entry { border-bottom: 1px solid var(--line); }
+.entry > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 2rem; gap: 12px clamp(16px, 3vw, 40px); align-items: start; padding: 20px 12px; }
+.entry > summary::-webkit-details-marker { display: none; }
+.entry > summary:hover, .entry[open] > summary { background: var(--wash); }
+.entry > summary:focus-visible { outline-offset: -3px; }
+.entry > summary::after { content: "+" / ""; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: 1.25rem/1 system-ui; }
+.entry[open] > summary::after { content: "−" / ""; }
+.group, .project-meta { color: var(--muted); font-size: .875rem; }
+.project-meta { display: grid; gap: 6px; }
+.project-meta > span { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; }
+.project-meta b { color: var(--ink); }
+.entry > summary::after { align-self: center; }
+.project-name { display: grid; gap: 4px; }
+.project-name strong { font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.3; }
+.project-note { font-size: .95rem; }
+.body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 20px 12px 28px; }
+.body h3 { font-size: 1rem; margin: 0 0 4px; }
+.body p { margin: 0 0 14px; }
+.body a { display: inline-flex; align-items: center; min-height: 44px; }
+.body figure { margin: 0; }
+.zoom { width: 100%; border: 0; padding: 0; background: var(--wash); cursor: zoom-in; }
+.zoom:hover { outline: 2px solid var(--accent); }
+.zoom img { display: block; width: 100%; height: auto; max-height: 390px; object-fit: contain; }
+.project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.project-gallery .zoom img { height: clamp(130px, 22vw, 205px); }
+figcaption { color: var(--muted); font-size: .875rem; margin-top: 6px; }
+.demo { background: var(--wash); padding: 12px; margin-bottom: 15px; }
+.demo p { font-size: .875rem; margin: 0 0 5px; }
+.demo-key { font-weight: 700; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; background: var(--ink); }
+.demo summary { min-height: 44px; padding: 10px 4px; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+.demo summary:hover { color: var(--accent); }
+dialog { max-width: min(94vw, 1200px); max-height: 92dvh; padding: 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--paper); overscroll-behavior: contain; }
+dialog img { display: block; max-width: 100%; max-height: 67dvh; margin: 12px auto 0; object-fit: contain; }
+dialog::backdrop { background: #102e2ce0; }
+@media (max-width: 800px) {
+  .hero, .body { grid-template-columns: minmax(0, 1fr); }
+  .entry > summary { grid-template-columns: minmax(0, 1fr) 2rem; gap: 6px 12px; }
+  .project-name, .project-meta { grid-column: 1; }
+  .entry > summary::after { grid-area: 1 / 2 / 3; align-self: start; }
+}
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header>
+  <strong>이병찬 · 개발 포트폴리오</strong>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">데이터를 모아,<br>쓸 수 있는 기능으로.</h1>
+      <p>영화 자료는 질문할 수 있는 라디오로, 독서 기록은 커뮤니티로, 직무 체험 기록은 지원 준비 일정으로 연결했습니다.</p>
+      <a class="hero-action" href="#catalog">프로젝트 목록 보기</a>
+    </div>
+    <a class="feature" href="#p0">
+      <img src="project-0.webp" width="1440" height="1050" fetchpriority="high" alt="오늘의 영화 소개, 추천 작품, 제목 검색을 보여주는 SceneRadio 홈">
+      <span><strong translate="no">SceneRadio</strong><small>영화 소개와 질의응답 데모 보기</small></span>
+    </a>
+  </section>
+  <section id="catalog" tabindex="-1" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <h2 id="catalog-title">프로젝트 목록</h2>
+      <label class="search">프로젝트 검색
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="예: Django, SceneRadio…">
+      </label>
+    </div>
+    <div class="controls" role="group" aria-label="프로젝트 분류">
+      <button type="button" aria-pressed="true">전체</button>
+      <button type="button" aria-pressed="false">AI 코어</button>
+      <button type="button" aria-pressed="false">관통 프로젝트</button>
+      <button type="button" aria-pressed="false">웹·게임</button>
+      <button type="button" aria-pressed="false">교육</button>
+      <button type="button" aria-pressed="false">청첩장</button>
+      <button type="button" aria-pressed="false">선물의 모든것</button>
+      <button type="button" aria-pressed="false">HRD</button>
+      <button type="button" aria-pressed="false">웹제작</button>
+      <button type="button" aria-pressed="false">오픈챗봇</button>
+    </div>
+    <p id="count" role="status"></p>
+    <div class="catalog">
+<details class=entry id=p0 data-cat="AI 코어">
+  <summary>
+    <span class="project-name">
+      <small class="group">AI 코어</small>
+      <strong translate="no">SceneRadio</strong>
+      <span class="project-note">영화 소개를 듣다 질문하면 관련 자료를 찾아 답하고, 멈춘 문장부터 소개를 이어 듣습니다. 검색·대본 생성·재생 위치를 하나의 감상 흐름으로 연결했습니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Python · RAG · Web Speech API</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>영화 소개를 듣다가 궁금한 내용을 물으면 감상이 끊깁니다. 질문에 답한 뒤에도 소개의 흐름을 이어갈 방법이 필요했습니다.</p><h3>구현 과정</h3><p>영화별 자료를 모아 검색 색인을 만들고, 질문과 가까운 문서 조각을 답변 근거로 연결합니다. 소개 대본은 문장 단위로 출처와 재생 위치를 관리합니다.</p><h3>결과</h3><p>검색 화면에서 영화를 고른 뒤 소개를 듣고 질문합니다. 답변의 참고 자료를 열거나 멈춘 문장부터 다시 들을 수 있습니다. 제출 문서에 로컬 자동 테스트 26개 통과가 기록돼 있습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/lbc-ai-core-2">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-01.webp" width="1600" height="1000" src="demos/demo-01.mp4" aria-label="SceneRadio 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>영화 제목으로 검색</li><li>소개를 듣고 문장별 출처 확인</li><li>질문하고 멈춘 문장부터 이어 듣기</li></ol></details></div><figure><button class=zoom aria-label="SceneRadio 결과 화면 확대"><img loading=lazy src="project-0.webp" width="1440" height="1050" alt="영화 제목으로 검색하고 소개할 작품을 고르는 화면"></button><figcaption>영화 제목으로 검색하고 소개할 작품을 고르는 화면 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p1 data-cat="AI 코어">
+  <summary>
+    <span class="project-name">
+      <small class="group">AI 코어</small>
+      <strong translate="no">첫 출근 연구소</strong>
+      <span class="project-note">직무 체험 기록에서 역량을 평가하고 고용24·NCS 자료를 연결해 면담과 지원 준비 일정을 제안합니다. 공고 마감일과 준비 기간이 맞지 않으면 다른 직무를 탐색합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">LangGraph · Python · 고용24</span></span>
+      <span><b>맡은 역할</b><span>1인 개발 · 역량 평가, 직무·채용 정보 연동, 일정 재계획</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>직무 체험 결과를 받은 사람이 다음에 무엇을 준비해야 하는지 일정으로 옮기는 과정을 다뤘습니다.</p><h3>구현 과정</h3><p>플레이 기록에서 역량을 평가하고, 고용24의 직무·채용 정보와 NCS 능력단위를 연결합니다. 준비 가능 기간, 경력 조건, 마감일을 비교해 후보가 맞지 않으면 재계획합니다.</p><h3>결과</h3><p>면담 시각과 지원 준비 일정을 대화로 조정하고 저장합니다. 1인 프로젝트이며, 제출 문서에는 외부 API 예시 응답을 사용한 자동 검증 54개 통과가 기록돼 있습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/lbc-ai-core-3">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-02.webp" width="1600" height="1000" src="demos/demo-02.mp4" aria-label="첫 출근 연구소 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>직무 체험 기록 검토</li><li>역량·마감일을 비교해 성장 계획 생성</li><li>대화에서 확정한 계획 저장</li></ol></details></div><figure><button class=zoom aria-label="첫 출근 연구소 결과 화면 확대"><img loading=lazy src="project-1.webp" width="1500" height="993" alt="평가 기록을 바탕으로 준비 일정과 공고를 제안하는 대화"></button><figcaption>평가 기록을 바탕으로 준비 일정과 공고를 제안하는 대화 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p2 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">도서 JSON 분석</strong>
+      <span class="project-note">도서 데이터를 출판사와 카테고리별로 집계하고, 출간일과 할인율로 정렬해 최신 도서와 할인 도서를 찾습니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Python · JSON</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>도서 JSON에서 출판사·분류·가격·출간일을 읽어 서점 목록을 비교할 수 있는 지표를 만들었습니다.</p><h3>구현 과정</h3><p>출판사별 도서 수와 분류별 평균 판매가를 계산합니다. 정가 대비 할인율과 출간일을 각각 정렬 기준으로 사용합니다.</p><h3>결과</h3><p>같은 데이터에서 최신 도서 10권과 할인율 상위 5권을 뽑아 서로 다른 질문에 답합니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/01_Python_0729">GitHub 저장소 열기</a></div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>첨부 데이터 처리 결과</p><video controls playsinline preload="none" poster="demos/demo-03.webp" width="1600" height="1000" src="demos/demo-03.mp4" aria-label="도서 JSON 분석 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>JSON 데이터 읽기</li><li>출판사별 도서 수 집계</li><li>출간일을 기준으로 최신 도서 정렬</li></ol></details></div></div>
+</details>
+<details class=entry id=p3 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">도서 수집과 음성 변환</strong>
+      <span class="project-note">주제별 가격과 출판 연도를 집계하고, 한국문학 도서의 제목과 소개글을 MP3로 변환합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Python · requests · gTTS</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>원격 도서 목록을 재사용할 수 있는 데이터와 들을 수 있는 소개글로 변환하는 과제입니다.</p><h3>구현 과정</h3><p>알라딘 API에서 세 주제의 도서를 각 30권씩 모아 가격과 출판 연도를 집계합니다. 응답 목록을 누적해 이전 주제의 데이터가 덮어써지는 문제를 해결했습니다.</p><h3>결과</h3><p>경제 도서는 할인 여부에 따라 JSON으로 분리하고, 한국문학 소개글 다섯 건은 제목과 함께 MP3로 저장합니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/02_Web_API_0904">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-04.webp" width="1600" height="1000" src="demos/demo-04.mp4" aria-label="도서 수집과 음성 변환 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>세 주제에서 도서를 수집하고 통계 집계</li><li>정가와 판매가를 비교해 할인 여부 분류</li><li>한국문학 소개글을 음성 파일로 변환</li></ol></details></div><figure><button class=zoom aria-label="도서 수집과 음성 변환 결과 화면 확대"><img loading=lazy src="project-3.webp" width="1500" height="1086" alt="세 주제의 도서 데이터를 수집한 콘솔 결과"></button><figcaption>세 주제의 도서 데이터를 수집한 콘솔 결과 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p4 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">ThRead</strong>
+      <span class="project-note">화면 폭에 따라 도서 캐러셀과 장르 그리드를 재배치하고 도서 상세에서 지도와 독서 기록을 탐색합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">HTML · CSS · Bootstrap</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>책 표지와 글이 많은 화면을 작은 기기에서도 자연스럽게 탐색하는 것이 목표였습니다.</p><h3>구현 과정</h3><p>Bootstrap 그리드와 CSS로 캐러셀, 장르 목록, 상세 화면을 구성했습니다. 좁은 화면에서는 한 슬라이드의 표지를 두 줄로 재배치합니다.</p><h3>결과</h3><p>사용자는 베스트셀러를 넘기고 상세 페이지에서 지도·쓰레드 탭을 선택합니다. 모션 감소 설정에서는 캐러셀 자동 재생을 멈춥니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/03_Responsive_Web_Design_1015">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-05.webp" width="1600" height="1000" src="demos/demo-05.mp4" aria-label="ThRead 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>넓은 화면에서 상단 메뉴와 메인 화면 확인</li><li>휴대폰 화면에서 도서 캐러셀 재배치</li><li>도서를 선택해 상세 정보 탐색</li></ol></details></div><figure><button class=zoom aria-label="ThRead 결과 화면 확대"><img loading=lazy src="project-4.webp" width="683" height="1700" alt="화면 폭에 맞추어 재배치되는 도서 탐색 페이지"></button><figcaption>화면 폭에 맞추어 재배치되는 도서 탐색 페이지 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p5 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">BookSpace</strong>
+      <span class="project-note">책을 찾고 리뷰와 독서 기록을 남기는 커뮤니티입니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django · SQLite · Python</span></span>
+      <span><b>맡은 역할</b><span>도서 80권 초기 적재, 도서·리뷰 모델 설계, 작가 정보 캐시와 다국어 검증</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>도서 탐색에서 리뷰와 독서 기록까지 이어지는 커뮤니티입니다. 초기 설치 후에도 모든 사용자가 같은 도서 목록에서 시작해야 했습니다.</p><h3>구현 과정</h3><p>이병찬은 YES24 도서 80권을 적재하는 명령과 마이그레이션 후 초기화, 도서·리뷰·독서 기록·작가 모델을 설계했습니다.</p><h3>결과</h3><p>작가 정보는 캐시에 보관해 반복 호출을 줄였습니다. 외부 서비스 호출을 분리하고 한국어·영어·중국어 화면 전환과 회귀 테스트를 담당했습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/04_Django_Auth_Form">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-06.webp" width="1600" height="1000" src="demos/demo-06.mp4" aria-label="BookSpace 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>영어 홈에서 도서 탐색</li><li>선택한 도서의 상세 화면 확인</li><li>휴대폰으로 중국어 화면 확인</li></ol></details></div><figure><button class=zoom aria-label="BookSpace 결과 화면 확대"><img loading=lazy src="project-5.webp" width="1440" height="900" alt="BookSpace의 영어 홈과 도서 탐색 화면"></button><figcaption>BookSpace의 영어 홈과 도서 탐색 화면 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p6 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">강호풍문</strong>
+      <span class="project-note">종목을 입력하면 커뮤니티 댓글을 수집하고 중복과 잡음을 정리합니다. 요약과 심리·키워드 분석 결과를 종목별로 저장합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django · Selenium · LLM</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>종목별 커뮤니티에서 흩어진 의견을 모아 어떤 주제가 반복되는지 확인하는 서비스입니다.</p><h3>구현 과정</h3><p>Selenium으로 댓글을 수집한 뒤 중복·길이·이상치를 점검하고, LLM으로 문장을 정리해 요약과 키워드를 만듭니다.</p><h3>결과</h3><p>수집부터 정리까지 진행 상황을 화면에 표시하고 결과를 DB에 보관합니다. 종목 사전과 시장 히트맵을 함께 탐색할 수 있습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/05_Data_Collection">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-07.webp" width="1600" height="1000" src="demos/demo-07.mp4" aria-label="강호풍문 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>회사 이름 입력</li><li>댓글 수집·정리 진행 상황 확인</li><li>종목별 댓글 분석 결과 확인</li></ol></details></div><figure><button class=zoom aria-label="강호풍문 결과 화면 확대"><img loading=lazy src="project-6.webp" width="1440" height="900" alt="삼성전자 커뮤니티 댓글 분석 결과"></button><figcaption>삼성전자 커뮤니티 댓글 분석 결과 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p7 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">ThRead DB</strong>
+      <span class="project-note">책마다 감상문을 남기고 댓글과 답글로 대화를 이어갑니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django · SQLite</span></span>
+      <span><b>맡은 역할</b><span>도서·쓰레드 CRUD, 좋아요·답글, 작가 검색과 커버 생성</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>도서 한 권에 여러 감상문과 댓글이 연결되는 독서 커뮤니티입니다. 작성자·도서·반응의 관계를 DB에서 관리합니다.</p><h3>구현 과정</h3><p>이병찬은 도서와 쓰레드의 생성·조회·수정·삭제, 좋아요, 댓글·답글을 담당했습니다. 작가 검색과 AI 커버 이미지 생성도 연결했습니다.</p><h3>결과</h3><p>사용자는 책에서 감상문으로 이동하고 댓글로 대화를 이어갑니다. 도서 데이터를 초기 적재해 바로 탐색할 수 있도록 구성했습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/06_Django_DB">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-08.webp" width="1600" height="1000" src="demos/demo-08.mp4" aria-label="ThRead DB 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>베스트셀러 목록에서 책 찾기</li><li>도서 상세와 쓰레드 확인</li><li>댓글과 답글로 감상 나누기</li></ol></details></div><figure><button class=zoom aria-label="ThRead DB 결과 화면 확대"><img loading=lazy src="project-7.webp" width="1500" height="1008" alt="베스트셀러에서 감상문으로 이동하는 홈"></button><figcaption>베스트셀러에서 감상문으로 이동하는 홈 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p8 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">AI 도서 추천</strong>
+      <span class="project-note">독서 취향을 입력하거나 표지를 올려 추천과 분석을 받습니다. Django가 입력·저장을 처리하고 FastAPI가 모델 요청과 입력 검증을 담당합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django · FastAPI</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>독서 취향에 맞는 책을 추천하고, 표지 생성과 업로드한 표지 분석을 하나의 화면에서 요청할 수 있게 했습니다.</p><h3>구현 과정</h3><p>Django에서 입력을 검증하고 기록을 저장합니다. 별도 FastAPI 프록시가 요청 종류를 판별하고 가드레일 검증과 모델 호출을 처리합니다.</p><h3>결과</h3><p>텍스트 추천·이미지 생성·표지 분석에 맞는 결과 화면을 제공하고, 입력 오류나 처리 거부도 화면에서 안내합니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/07_Proxy_Server">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-09.webp" width="1600" height="1000" src="demos/demo-09.mp4" aria-label="AI 도서 추천 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>입력 조건을 확인하고 오류 안내 받기</li><li>입력한 취향에 맞는 도서 추천 확인</li><li>별도 요청으로 도서 표지 생성</li></ol></details></div><figure><button class=zoom aria-label="AI 도서 추천 결과 화면 확대"><img loading=lazy src="project-8.webp" width="1500" height="938" alt="입력한 취향으로 생성한 텍스트 추천"></button><figcaption>입력한 취향으로 생성한 텍스트 추천 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p9 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">도서 커뮤니티 API</strong>
+      <span class="project-note">도서 커뮤니티의 게시글과 댓글을 관리하고 AI로 창작을 돕는 API입니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django REST Framework · pytest</span></span>
+      <span><b>맡은 역할</b><span>게시글·댓글 API, PATCH 부분 수정, AI 창작 지원과 pytest 검증</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>도서·카테고리·게시글·댓글을 여러 화면에서 같은 규칙으로 조회하고 수정할 수 있도록 API를 설계했습니다.</p><h3>구현 과정</h3><p>이병찬은 게시글·댓글 API와 Serializer, 필요한 필드만 바꾸는 PATCH 요청을 구현했습니다. AI 창작 지원과 도서 분석 기능도 담당했습니다.</p><h3>결과</h3><p>pytest로 요청 메서드와 응답을 검증했습니다. 팀은 검색·인기 도서 API, Swagger 문서와 Bootstrap 탐색 화면을 연결했습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/08_REST_API">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-10.webp" width="1600" height="1000" src="demos/demo-10.mp4" aria-label="도서 커뮤니티 API 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>도서 목록 API 조회</li><li>POST 요청으로 쓰레드 생성</li><li>PATCH 요청으로 쓰레드 일부 수정</li></ol></details></div><figure><button class=zoom aria-label="도서 커뮤니티 API 결과 화면 확대"><img loading=lazy src="project-9.webp" width="1500" height="1008" alt="도서 REST API 데이터를 보여주는 탐색 화면"></button><figcaption>도서 REST API 데이터를 보여주는 탐색 화면 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p10 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">도서 관리</strong>
+      <span class="project-note">도서 100권을 검색하고 즐겨찾기에 모으거나 새 책을 등록합니다. 목록·검색·페이지 상태를 JavaScript로 관리합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">JavaScript · DOM · Bootstrap</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>도서 100권 안에서 제목·작가·분류로 책을 찾고 관심 도서를 모아보는 브라우저 앱입니다.</p><h3>구현 과정</h3><p>JavaScript로 작가·분류 ID를 연결하고 검색어, 페이지, 즐겨찾기 상태에 따라 DOM을 갱신합니다. 등록 폼에서 새 책을 추가할 수 있습니다.</p><h3>결과</h3><p>즐겨찾기를 바꾼 뒤에도 검색 조건을 유지합니다. 검색 결과 없음과 폼 오류를 포함한 사용 흐름을 Playwright로 확인한 기록이 있습니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/09_DOM">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-11.webp" width="1600" height="1000" src="demos/demo-11.mp4" aria-label="도서 관리 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>도서 목록 열기</li><li>검색 조건으로 도서 찾기</li><li>즐겨찾기에 담은 도서 확인</li></ol></details></div><figure><button class=zoom aria-label="도서 관리 결과 화면 확대"><img loading=lazy src="project-10.webp" width="1280" height="850" alt="검색·즐겨찾기를 제공하는 도서 목록"></button><figcaption>검색·즐겨찾기를 제공하는 도서 목록 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p11 data-cat="관통 프로젝트">
+  <summary>
+    <span class="project-name">
+      <small class="group">관통 프로젝트</small>
+      <strong translate="no">ThRead AJAX</strong>
+      <span class="project-note">댓글과 좋아요, 장르 필터를 새로고침 없이 갱신합니다. 도서 메타데이터의 임베딩으로 관련 도서를 미리 계산합니다.</span>
+    </span>
+    <span class="project-meta">
+      <span><b>사용 기술</b><span translate="no">Django · Axios · PyTorch</span></span>
+      <span><b>맡은 역할</b><span>개인 담당 범위 미확인</span></span>
+    </span>
+  </summary>
+  <div class="body"><div><h3>프로젝트 목적</h3><p>독서 기록에 반응하거나 장르를 바꿀 때 화면 전체를 다시 불러오는 불편을 줄였습니다.</p><h3>구현 과정</h3><p>Django에서 작성자와 권한을 검사하고 Axios 응답으로 댓글·좋아요·팔로우 영역만 갱신합니다. 좋아요는 목표 상태를 전송해 중복 요청에도 관계가 뒤집히지 않게 했습니다.</p><h3>결과</h3><p>947권을 장르별로 탐색할 수 있습니다. 제목·저자·장르·설명의 임베딩 유사도를 미리 계산해 상세 화면에서 연관 도서 최대 세 권을 제시합니다.</p><a href="https://github.com/BYEONG1630787/SSAFY/tree/main/chain-pjt/10_AJAX">GitHub 저장소 열기</a></div><div><div class="demo"><p class="demo-key">실행 과정 보기 · 12초</p><p>실제 결과 화면을 순서대로 구성</p><video controls playsinline preload="none" poster="demos/demo-12.webp" width="1600" height="1000" src="demos/demo-12.mp4" aria-label="ThRead AJAX 실행 과정"></video><details><summary>영상 내용 읽기</summary><ol><li>전체 도서 목록 열기</li><li>장르를 선택해 목록 갱신</li><li>도서 상세에서 연관 도서 확인</li></ol></details></div><figure><button class=zoom aria-label="ThRead AJAX 결과 화면 확대"><img loading=lazy src="project-11.webp" width="1280" height="900" alt="장르를 선택한 후 바뀐 도서 목록"></button><figcaption>장르를 선택한 후 바뀐 도서 목록 · 선택하면 확대됩니다.</figcaption></figure></div></div>
+</details>
+<details class=entry id=p12 data-cat="교육" data-repo="study-with-me">
+  <summary>
+    <span class="project-name"><small class="group">교육</small><strong>스터디 윗미</strong><span class="project-note">친구들과 공부 시간과 사진을 공유하고 인증 피드와 주간 통계로 서로의 학습을 응원하는 스터디 웹앱입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">React · TypeScript · Firebase</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>초대 코드로 스터디에 참여하고 집중 타이머를 사용합니다. 개인 학습장에 PDF·HTML·마크다운과 링크를 정리할 수 있으며, 인증 사진은 축소해 Firestore에 저장합니다.</p>
+      <a href="https://github.com/BYEONG1630787/study-with-me">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="스터디 홈 확대"><img loading="lazy" src="screenshots/study-with-me/01.webp" width="1280" height="860" alt="스터디 홈"></button><figcaption>스터디 홈</figcaption></figure><figure><button type="button" class="zoom" aria-label="모바일 공부 인증 확대"><img loading="lazy" src="screenshots/study-with-me/02.webp" width="390" height="844" alt="모바일 공부 인증"></button><figcaption>모바일 공부 인증</figcaption></figure><figure><button type="button" class="zoom" aria-label="주간 학습 통계 확대"><img loading="lazy" src="screenshots/study-with-me/03.webp" width="1280" height="860" alt="주간 학습 통계"></button><figcaption>주간 학습 통계</figcaption></figure><figure><button type="button" class="zoom" aria-label="개인 학습장의 PDF 자료 확대"><img loading="lazy" src="screenshots/study-with-me/04.webp" width="1280" height="860" alt="개인 학습장의 PDF 자료"></button><figcaption>개인 학습장의 PDF 자료</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/study-with-me.webp" width="1280" height="800" src="demos/study-with-me.mp4" aria-label="스터디 윗미 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>스터디 홈</li><li>모바일 공부 인증</li><li>주간 학습 통계</li><li>개인 학습장의 PDF 자료</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p14 data-cat="청첩장" data-repo="invitation">
+  <summary>
+    <span class="project-name"><small class="group">청첩장</small><strong>모바일 청첩장</strong><span class="project-note">하객이 휴대폰에서 예식 정보를 확인하고 참석 의사를 전달할 수 있는 한 페이지 청첩장입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">HTML · CSS · JavaScript</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>예식 달력, 사진 갤러리, 오시는 길, 참석 응답, 방명록, 공유 기능을 담았습니다. 이름·날짜·연락처·계좌는 예시 값입니다.</p>
+      <a href="https://github.com/BYEONG1630787/invitation">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="모바일 청첩장 표지 확대"><img loading="lazy" src="screenshots/invitation/01.webp" width="320" height="810" alt="모바일 청첩장 표지"></button><figcaption>모바일 청첩장 표지</figcaption></figure><figure><button type="button" class="zoom" aria-label="웨딩 사진 갤러리 확대"><img loading="lazy" src="screenshots/invitation/02.webp" width="320" height="812" alt="웨딩 사진 갤러리"></button><figcaption>웨딩 사진 갤러리</figcaption></figure><figure><button type="button" class="zoom" aria-label="예식장 위치 안내 확대"><img loading="lazy" src="screenshots/invitation/03.webp" width="320" height="1385" alt="예식장 위치 안내"></button><figcaption>예식장 위치 안내</figcaption></figure><figure><button type="button" class="zoom" aria-label="참석 여부 입력 확대"><img loading="lazy" src="screenshots/invitation/04.webp" width="320" height="1004" alt="참석 여부 입력"></button><figcaption>참석 여부 입력</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/invitation.webp" width="1280" height="800" src="demos/invitation.mp4" aria-label="모바일 청첩장 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>모바일 청첩장 표지</li><li>웨딩 사진 갤러리</li><li>예식장 위치 안내</li><li>참석 여부 입력</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p15 data-cat="선물의 모든것" data-repo="gift-mindmap">
+  <summary>
+    <span class="project-name"><small class="group">선물의 모든것</small><strong>선물 가지치기</strong><span class="project-note">기념일 선물 후보를 카테고리에서 세부 종류까지 좁혀 가는 마인드맵 도구입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">HTML · CSS · JavaScript</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>예산 필터와 확대·축소를 제공하며, 마지막 가지에서 예시 제품의 참고 가격, 추천 이유와 가격 비교 검색 링크를 보여줍니다.</p>
+      <a href="https://github.com/BYEONG1630787/gift-mindmap">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="선물 카테고리 지도 확대"><img loading="lazy" src="screenshots/gift-mindmap/01.webp" width="1600" height="1000" alt="선물 카테고리 지도"></button><figcaption>선물 카테고리 지도</figcaption></figure><figure><button type="button" class="zoom" aria-label="카테고리 안의 선물 종류 확대"><img loading="lazy" src="screenshots/gift-mindmap/02.webp" width="1600" height="1000" alt="카테고리 안의 선물 종류"></button><figcaption>카테고리 안의 선물 종류</figcaption></figure><figure><button type="button" class="zoom" aria-label="예시 제품 추천 확대"><img loading="lazy" src="screenshots/gift-mindmap/03.webp" width="1600" height="1000" alt="예시 제품 추천"></button><figcaption>예시 제품 추천</figcaption></figure><figure><button type="button" class="zoom" aria-label="5만 원 미만 예산 필터 확대"><img loading="lazy" src="screenshots/gift-mindmap/04.webp" width="1600" height="1000" alt="5만 원 미만 예산 필터"></button><figcaption>5만 원 미만 예산 필터</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/gift-mindmap.webp" width="1280" height="800" src="demos/gift-mindmap.mp4" aria-label="선물 가지치기 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>선물 카테고리 지도</li><li>카테고리 안의 선물 종류</li><li>예시 제품 추천</li><li>5만 원 미만 예산 필터</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p16 data-cat="HRD" data-repo="LG_learning_coach">
+  <summary>
+    <span class="project-name"><small class="group">HRD</small><strong>온보딩 러닝 코치</strong><span class="project-note">신입 구성원 학습과 HRD 담당자의 진행 현황 확인을 한곳에 담은 온보딩 도구입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">Next.js · Express · SQLite</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>학습 카드와 퀴즈, 사전·사후 평가, 숏폼 학습 자료, 학습자·HR 대시보드를 제공합니다. 화면은 샘플 기록을 사용합니다.</p>
+      <a href="https://github.com/BYEONG1630787/LG_learning_coach">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="온보딩 학습 모듈 확대"><img loading="lazy" src="screenshots/LG_learning_coach/01.webp" width="1600" height="1050" alt="온보딩 학습 모듈"></button><figcaption>온보딩 학습 모듈</figcaption></figure><figure><button type="button" class="zoom" aria-label="모듈 퀴즈 확대"><img loading="lazy" src="screenshots/LG_learning_coach/02.webp" width="1600" height="1372" alt="모듈 퀴즈"></button><figcaption>모듈 퀴즈</figcaption></figure><figure><button type="button" class="zoom" aria-label="사전·사후 점수 비교 확대"><img loading="lazy" src="screenshots/LG_learning_coach/03.webp" width="1600" height="1050" alt="사전·사후 점수 비교"></button><figcaption>사전·사후 점수 비교</figcaption></figure><figure><button type="button" class="zoom" aria-label="HR 학습 현황 대시보드 확대"><img loading="lazy" src="screenshots/LG_learning_coach/04.webp" width="1600" height="1769" alt="HR 학습 현황 대시보드"></button><figcaption>HR 학습 현황 대시보드</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/LG_learning_coach.webp" width="1280" height="800" src="demos/LG_learning_coach.mp4" aria-label="온보딩 러닝 코치 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>온보딩 학습 모듈</li><li>모듈 퀴즈</li><li>사전·사후 점수 비교</li><li>HR 학습 현황 대시보드</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p17 data-cat="웹제작" data-repo="Sejong_Flower">
+  <summary>
+    <span class="project-name"><small class="group">웹제작</small><strong>세종화원</strong><span class="project-note">경북 김천 세종화원의 꽃 작품과 방문 정보를 소개하는 반응형 온라인 사진첩입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">React · Django · MySQL</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>손님은 꽃 종류별로 작품을 둘러보거나 검색하고, 전화나 방문으로 주문합니다. Django 관리자 화면에서 작품과 사이트 사진을 관리합니다.</p>
+      <a href="https://github.com/BYEONG1630787/Sejong_Flower">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="세종화원 작품 사진첩 확대"><img loading="lazy" src="screenshots/Sejong_Flower/01.webp" width="1600" height="1000" alt="세종화원 작품 사진첩"></button><figcaption>세종화원 작품 사진첩</figcaption></figure><figure><button type="button" class="zoom" aria-label="꽃 작품 검색 확대"><img loading="lazy" src="screenshots/Sejong_Flower/02.webp" width="1600" height="1000" alt="꽃 작품 검색"></button><figcaption>꽃 작품 검색</figcaption></figure><figure><button type="button" class="zoom" aria-label="꽃 작품 상세 사진 확대"><img loading="lazy" src="screenshots/Sejong_Flower/03.webp" width="1600" height="1000" alt="꽃 작품 상세 사진"></button><figcaption>꽃 작품 상세 사진</figcaption></figure><figure><button type="button" class="zoom" aria-label="모바일 매장 방문 안내 확대"><img loading="lazy" src="screenshots/Sejong_Flower/04.webp" width="320" height="1061" alt="모바일 매장 방문 안내"></button><figcaption>모바일 매장 방문 안내</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/Sejong_Flower.webp" width="1280" height="800" src="demos/Sejong_Flower.mp4" aria-label="세종화원 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>세종화원 작품 사진첩</li><li>꽃 작품 검색</li><li>꽃 작품 상세 사진</li><li>모바일 매장 방문 안내</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p18 data-cat="교육" data-repo="math_study">
+  <summary>
+    <span class="project-name"><small class="group">교육</small><strong>임용 스터디</strong><span class="project-note">스터디원이 PDF·이미지 교안을 함께 보면서 실시간 채팅과 판서로 학습하는 웹 서비스입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">Next.js · Supabase · Anthropic API</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>페이지를 동기화하고, 문제를 공유해 함께 푼 뒤 답안을 공개할 수 있습니다. AI 튜터는 사용자가 설정한 API 키로 현재 교안 쪽과 판서를 읽습니다.</p>
+      <a href="https://github.com/BYEONG1630787/math_study">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="교안과 채팅을 함께 보는 스터디방 확대"><img loading="lazy" src="screenshots/math_study/01.webp" width="1600" height="1050" alt="교안과 채팅을 함께 보는 스터디방"></button><figcaption>교안과 채팅을 함께 보는 스터디방</figcaption></figure><figure><button type="button" class="zoom" aria-label="교안과 연결되는 채팅 확대"><img loading="lazy" src="screenshots/math_study/02.webp" width="1600" height="1050" alt="교안과 연결되는 채팅"></button><figcaption>교안과 연결되는 채팅</figcaption></figure><figure><button type="button" class="zoom" aria-label="실시간 함께 풀기 확대"><img loading="lazy" src="screenshots/math_study/03.webp" width="1600" height="1050" alt="실시간 함께 풀기"></button><figcaption>실시간 함께 풀기</figcaption></figure><figure><button type="button" class="zoom" aria-label="정답과 제출 답안 공개 확대"><img loading="lazy" src="screenshots/math_study/04.webp" width="1600" height="1050" alt="정답과 제출 답안 공개"></button><figcaption>정답과 제출 답안 공개</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>실제 프로젝트 화면을 순서대로 편집한 데모</p>
+      <video controls playsinline preload="none" poster="demos/math_study.webp" width="1280" height="800" src="demos/math_study.mp4" aria-label="임용 스터디 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>교안과 채팅을 함께 보는 스터디방</li><li>교안과 연결되는 채팅</li><li>실시간 함께 풀기</li><li>정답과 제출 답안 공개</li></ol></details>
+    </div>
+  </div>
+</details>
+<details class=entry id=p19 data-cat="오픈챗봇" data-repo="gyodong-cs-bot">
+  <summary>
+    <span class="project-name"><small class="group">오픈챗봇</small><strong>교동몰 CS 오픈챗봇</strong><span class="project-note">카카오톡 채팅 이벤트를 받아 응답을 되돌려 주는 고객 상담 봇 웹훅 서버입니다.</span></span>
+    <span class="project-meta"><span><b>사용 기술</b><span translate="no">Python · FastAPI · Kakao Bot API</span></span></span>
+  </summary>
+  <div class="body">
+    <div>
+      <h3>주요 기능</h3><p>이벤트를 수신하면 먼저 접수를 응답하고, 중복 이벤트를 걸러낸 뒤 백그라운드에서 만든 답변을 카카오 콜백으로 전달합니다. 저장소는 모의 카카오 서버를 이용한 테스트를 제공합니다.</p>
+      <a href="https://github.com/BYEONG1630787/gyodong-cs-bot">GitHub 저장소 열기</a>
+      <h3>프로젝트 화면</h3>
+      <div class="project-gallery"><figure><button type="button" class="zoom" aria-label="교동몰CS 카카오 채널 프로필 확대"><img loading="lazy" src="screenshots/gyodong-cs-bot/01.webp" width="1017" height="2200" alt="교동몰CS 카카오 채널 프로필"></button><figcaption>교동몰CS 카카오 채널 프로필</figcaption></figure></div>
+    </div>
+    <div class="demo">
+      <p class="demo-key">프로젝트 데모 · 12초</p><p>카카오 채널 화면과 README를 바탕으로 구성한 처리 흐름</p>
+      <video controls playsinline preload="none" poster="demos/gyodong-cs-bot.webp" width="1280" height="800" src="demos/gyodong-cs-bot.mp4" aria-label="교동몰 CS 오픈챗봇 데모"></video>
+      <details><summary>영상 내용 읽기</summary><ol><li>교동몰CS 카카오 채널 프로필</li><li>채팅 이벤트 수신과 즉시 접수</li><li>중복 확인과 답변 생성</li><li>카카오 콜백으로 답변 전송</li></ol></details>
+    </div>
+  </div>
+</details>
+    </div>
+  </section>
+</main>
+<footer>이병찬 · 2026 <a href="https://github.com/BYEONG1630787">GitHub 프로필</a></footer>
+<dialog id="viewer" aria-label="프로젝트 결과 화면 확대">
+  <form method="dialog"><button autofocus>닫기</button></form>
+  <img alt="">
+</dialog>
+<script>
+const entries = [...document.querySelectorAll('.entry')];
+const filters = [...document.querySelectorAll('.controls button')];
+const search = document.querySelector('#q');
+const count = document.querySelector('#count');
+const viewer = document.querySelector('#viewer');
+const numberFormat = new Intl.NumberFormat('ko-KR');
+let group = '전체';
+
+function updateList(target) {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const entry of entries) {
+    const matches = (group === '전체' || entry.dataset.cat === group)
+      && (entry.textContent + ' ' + (entry.dataset.repo || '')).toLowerCase().includes(query);
+    entry.hidden = entry !== target && !matches;
+    if (!entry.hidden) visible++;
+    if (entry.hidden) entry.querySelector('video')?.pause();
+  }
+  count.textContent = visible
+    ? `${numberFormat.format(visible)}개 프로젝트`
+    : '검색 결과가 없습니다. 검색어나 분류를 변경해 주세요.';
+  for (const button of filters) {
+    button.setAttribute('aria-pressed', String(button.textContent === group));
+  }
+}
+
+function syncFilters() {
+  const url = new URL(location.href);
+  if (search.value.trim()) url.searchParams.set('q', search.value);
+  else url.searchParams.delete('q');
+  if (group === '전체') url.searchParams.delete('group');
+  else url.searchParams.set('group', group);
+  const target = entries.find(entry => '#' + entry.id === url.hash);
+  if (target && ((group !== '전체' && target.dataset.cat !== group)
+      || !(target.textContent + ' ' + (target.dataset.repo || '')).toLowerCase().includes(search.value.trim().toLowerCase()))) {
+    url.hash = 'catalog';
+  }
+  history.replaceState(null, '', url);
+  updateList();
+}
+
+function openFromLocation(moveFocus = false) {
+  const url = new URL(location.href);
+  search.value = url.searchParams.get('q') || '';
+  const selected = url.searchParams.get('group');
+  group = filters.find(button => button.textContent === selected)?.textContent || '전체';
+  const entry = entries.find(item => '#' + item.id === url.hash);
+  updateList(entry);
+  if (!entry) return;
+  entry.open = true;
+  if (moveFocus) entry.firstElementChild.focus({preventScroll: true});
+  entry.scrollIntoView();
+}
+
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    group = button.textContent;
+    syncFilters();
+  });
+}
+search.addEventListener('input', syncFilters);
+window.addEventListener('hashchange', () => openFromLocation());
+window.addEventListener('popstate', () => openFromLocation());
+document.querySelector('.feature').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const url = new URL(location.href);
+  url.hash = 'p0';
+  if (url.href !== location.href) history.pushState(null, '', url);
+  openFromLocation(true);
+});
+
+for (const entry of entries) {
+  const summary = entry.firstElementChild;
+  const video = entry.querySelector('video');
+  summary.addEventListener('click', () => {
+    const url = new URL(location.href);
+    if (!entry.open) url.hash = entry.id;
+    else if (url.hash === '#' + entry.id) url.hash = 'catalog';
+    history.replaceState(null, '', url);
+    updateList(entry);
+  });
+  if (!video) continue;
+  entry.addEventListener('toggle', () => {
+    if (!entry.open) video.pause();
+  });
+}
+
+for (const button of document.querySelectorAll('.zoom')) {
+  button.addEventListener('click', () => {
+    const image = button.firstElementChild;
+    viewer.querySelector('img').src = image.src;
+    viewer.querySelector('img').alt = image.alt;
+    viewer.showModal();
+  });
+}
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+openFromLocation();
+</script>
+</body>
+</html>
